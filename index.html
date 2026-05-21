@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSU PA Study Hub — Summer 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F2ED;--surface:#FAFAF8;--surface2:#EEECEA;--border:#DAD7CE;--border2:#C5C2B8;
+  --text:#1A1917;--text2:#5A5750;--text3:#8C8980;
+  --green:#1E5C35;--green-light:#E6F0EA;--green-mid:#4A8C62;
+  --blue:#163766;--blue-light:#E6EBF5;
+  --red:#7A1A1A;--red-light:#F5E6E6;
+  --amber:#6B4A00;--amber-light:#F5EDD8;
+  --purple:#3D1878;--purple-light:#EDE6F5;
+  --teal:#0A5C5C;--teal-light:#E0F0F0;
+  --mono:'DM Mono',monospace;--serif:'Instrument Serif',serif;--sans:'DM Sans',sans-serif;
+  --r:6px;--r2:10px;--r3:14px;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
+.shell{display:flex;height:100vh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:228px;min-width:228px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column}
+.logo{padding:18px 18px 14px;border-bottom:1px solid var(--border)}
+.logo-mark{font-family:var(--serif);font-size:20px;color:var(--green);display:block;letter-spacing:-0.3px}
+.logo-sub{font-family:var(--mono);font-size:9.5px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-top:1px}
+.nav{padding:10px 8px;flex:1;overflow-y:auto}
+.nav-section{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);padding:10px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--r);cursor:pointer;color:var(--text2);font-size:13px;transition:all 0.12s;margin-bottom:1px;user-select:none}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--green-light);color:var(--green);font-weight:500}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:0.65}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-left:auto;background:var(--red-light);color:var(--red);font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:20px;font-weight:500}
+.nav-badge.amber{background:var(--amber-light);color:var(--amber)}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border)}
+.sem-tag{background:var(--green-light);color:var(--green);padding:3px 9px;border-radius:20px;font-size:10px;font-family:var(--mono);display:inline-block;margin-bottom:3px}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;background:var(--bg)}
+.page{display:none}
+.page.active{display:block}
+.page-header{padding:24px 30px 18px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:flex-end;gap:16px}
+.page-title{font-family:var(--serif);font-size:25px;color:var(--text);letter-spacing:-0.3px;flex:1}
+.page-sub{color:var(--text3);font-size:12.5px;margin-top:2px}
+.content{padding:22px 30px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:18px}
+.card-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:12px}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* STAT */
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px}
+.stat-lbl{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:5px}
+.stat-val{font-family:var(--serif);font-size:26px;line-height:1}
+.stat-sub{font-size:11.5px;color:var(--text3);margin-top:3px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:20px;margin-top:5px}
+.pill-r{background:var(--red-light);color:var(--red)}
+.pill-a{background:var(--amber-light);color:var(--amber)}
+.pill-g{background:var(--green-light);color:var(--green)}
+.pill-b{background:var(--blue-light);color:var(--blue)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.12s;white-space:nowrap}
+.btn:hover{background:var(--surface2);border-color:var(--border2)}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-primary:hover{background:#164D2A;border-color:#164D2A}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn svg{width:13px;height:13px}
+
+/* EVENTS */
+.ev-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.ev-row:last-child{border-bottom:none}
+.ev-date{font-family:var(--mono);font-size:10.5px;color:var(--text3);min-width:80px;text-align:right}
+.ev-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-exam{background:var(--red)}
+.dot-assign{background:var(--green)}
+.dot-lab{background:var(--blue)}
+.dot-quiz{background:var(--amber)}
+.dot-practical{background:var(--purple)}
+.ev-name{flex:1;font-size:13px;color:var(--text)}
+.ev-course{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.course-chip-physdx{background:#EAF0F5;color:#163766}
+.course-chip-intro{background:#EAF5EA;color:#1E5C35}
+.course-chip-imaging{background:#F5EAF0;color:#6B1A5A}
+.course-chip-physio{background:#F5F0E0;color:#6B4A00}
+.course-chip-physio{background:#F5EDD8;color:#6B4A00}
+.course-chip-physdx{background:#E6EBF5;color:#163766}
+.course-chip-intro{background:#E6F0EA;color:#1E5C35}
+.course-chip-imaging{background:#F5EAF0;color:#6B1A5A}
+.course-chip-clinpath{background:#EDF0F5;color:#2A3D6B}
+.course-chip-anatomy{background:#F0EAF5;color:#5A1A7A}
+.course-chip-biomed{background:#EAF5F5;color:#0A5C5C}
+.ev-days{font-family:var(--mono);font-size:11px;min-width:58px;text-align:right}
+.days-urgent{color:var(--red);font-weight:500}
+.days-soon{color:var(--amber)}
+.days-ok{color:var(--text3)}
+.days-past{color:var(--text3);opacity:0.5}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:18px}
+.tab{padding:9px 16px;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.12s}
+.tab:hover{color:var(--text2)}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+
+/* COURSE BLOCKS */
+.course-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:16px;border-left:3px solid}
+.course-block h3{font-size:13.5px;font-weight:500;margin-bottom:4px}
+.course-block .c-num{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px}
+.course-block .c-next{font-size:12px;color:var(--text2)}
+.course-block .c-weight{font-size:11.5px;color:var(--text3);margin-top:6px;font-family:var(--mono)}
+
+/* FORMS */
+textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:11px;font-family:var(--sans);font-size:13.5px;color:var(--text);resize:vertical;min-height:100px;line-height:1.6}
+textarea:focus{outline:none;border-color:var(--green)}
+input[type="text"],select{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:7px 11px;font-family:var(--sans);font-size:13.5px;color:var(--text);width:100%}
+input[type="text"]:focus,select:focus{outline:none;border-color:var(--green)}
+label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:4px}
+
+/* AI */
+.ai-loading{display:flex;align-items:center;gap:10px;padding:14px;color:var(--text3);font-size:13px;font-family:var(--mono)}
+.dots span{display:inline-block;animation:blink 1.4s infinite;font-size:16px;line-height:1}
+.dots span:nth-child(2){animation-delay:0.2s}
+.dots span:nth-child(3){animation-delay:0.4s}
+@keyframes blink{0%,80%,100%{opacity:0.2}40%{opacity:1}}
+.ai-output{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:15px;font-size:13.5px;line-height:1.8;color:var(--text);white-space:pre-wrap;max-height:420px;overflow-y:auto;display:none;margin-top:12px}
+
+/* FLASHCARDS */
+.fc-scene{perspective:1000px;max-width:520px;margin:0 auto 18px;height:210px;cursor:pointer}
+.fc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 0.45s cubic-bezier(0.4,0,0.2,1)}
+.fc-inner.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border:1px solid var(--border);border-radius:var(--r2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.fc-front{background:var(--surface)}
+.fc-back{background:var(--green-light);transform:rotateY(180deg)}
+.fc-hint{position:absolute;bottom:10px;font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.5px}
+.fc-term{font-family:var(--serif);font-size:19px;color:var(--text)}
+.fc-def{font-size:13.5px;color:var(--text);line-height:1.7}
+.fc-counter{font-family:var(--mono);font-size:11px;color:var(--text3);text-align:center;margin-bottom:12px}
+.fc-nav{display:flex;justify-content:center;gap:8px;margin-top:10px}
+
+/* PODCAST */
+.pod-player{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:18px 22px}
+.pod-title{font-family:var(--serif);font-size:18px;margin-bottom:3px}
+.pod-meta{font-size:12px;color:var(--text3);margin-bottom:14px}
+.prog-bar{height:4px;background:var(--surface2);border-radius:2px;margin:10px 0;cursor:pointer}
+.prog-fill{height:100%;background:var(--green);border-radius:2px;transition:width 0.3s}
+.time-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text3)}
+.player-ctrls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.play-btn{width:42px;height:42px;border-radius:50%;background:var(--green);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.12s}
+.play-btn:hover{background:#164D2A}
+.ctrl-btn{background:none;border:none;color:var(--text3);cursor:pointer;padding:5px;border-radius:var(--r);display:flex;align-items:center;transition:all 0.12s}
+.ctrl-btn:hover{color:var(--text);background:var(--surface2)}
+.spd-badge{font-family:var(--mono);font-size:11px;background:var(--surface2);border:1px solid var(--border);padding:3px 8px;border-radius:var(--r);cursor:pointer;color:var(--text2)}
+.script-bubble{padding:10px 13px;border-radius:8px;font-size:13px;line-height:1.7;margin-bottom:7px}
+.bub-host{background:var(--surface2);border-left:3px solid var(--green)}
+.bub-co{background:var(--blue-light);border-left:3px solid var(--blue)}
+.bub-spk{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+
+/* CALENDAR */
+.cal-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px}
+.cal-dh{text-align:center;font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--text3);padding:4px 0;letter-spacing:1px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day{text-align:center;padding:5px 2px;font-size:12px;border-radius:4px;cursor:default;position:relative;min-height:28px}
+.cal-day.today{background:var(--green);color:#fff;font-weight:500}
+.cal-day.has-exam{background:var(--red-light);color:var(--red)}
+.cal-day.has-quiz{background:var(--amber-light);color:var(--amber)}
+.cal-day.has-lab{background:var(--blue-light);color:var(--blue)}
+.cal-day.has-assign{background:var(--green-light);color:var(--green)}
+.cal-day.other-month{opacity:0.3}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--border2);border-radius:var(--r2);padding:36px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--surface)}
+.upload-zone:hover{border-color:var(--green);background:var(--green-light)}
+input[type="file"]{display:none}
+.file-item{display:flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);margin-bottom:7px}
+
+/* MISC */
+.gap{height:18px}
+.sec-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.flex{display:flex}.ic{align-items:center}.gap8{gap:8px}.gap12{gap:12px}.mb12{margin-bottom:12px}.mb18{margin-bottom:18px}.mt10{margin-top:10px}.f1{flex:1}
+.alert{display:flex;align-items:flex-start;gap:9px;padding:11px 14px;border-radius:var(--r);border:1px solid;font-size:13px;margin-bottom:14px}
+.alert-info{background:var(--blue-light);border-color:#8096D0;color:var(--blue)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* API KEY */
+.api-key-banner{background:var(--amber-light);border:1px solid #D4B040;border-radius:var(--r);padding:10px 14px;font-size:12.5px;color:var(--amber);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.api-key-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--amber)}
+.api-key-dot.connected{background:var(--green)}
+.key-status{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;cursor:pointer;padding:6px 10px;border-radius:var(--r);transition:all 0.12s;margin-top:2px}
+.key-status:hover{background:var(--surface2)}
+.key-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.key-modal{background:var(--surface);border-radius:var(--r3);border:1px solid var(--border);width:100%;max-width:480px;padding:28px;box-shadow:0 8px 32px rgba(0,0,0,0.12)}
+.key-modal h2{font-family:var(--serif);font-size:20px;margin-bottom:6px;font-weight:400}
+.key-modal p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.key-input-wrap{display:flex;gap:8px;margin-bottom:12px}
+.key-input-wrap input{flex:1;font-family:var(--mono);font-size:12px;letter-spacing:0.5px}
+.key-steps{background:var(--bg);border-radius:var(--r);padding:14px;margin-bottom:16px;font-size:12.5px;color:var(--text2);line-height:1.9}
+.key-steps ol{padding-left:18px}
+.key-steps a{color:var(--green)}
+.key-note{font-size:11.5px;color:var(--text3);font-family:var(--mono);line-height:1.6}
+.note-filter-btn{padding:4px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-family:var(--mono);cursor:pointer;color:var(--text2);transition:all 0.12s}
+.note-filter-btn:hover{background:var(--surface2)}
+.note-filter-btn.active{background:var(--green-light);color:var(--green);border-color:#A0C8A0}
+.note-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:16px;position:relative;display:flex;flex-direction:column;gap:8px}
+.note-card-header{display:flex;align-items:flex-start;gap:10px}
+.note-course-tag{font-family:var(--mono);font-size:10px;padding:2px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.note-card-title{font-weight:500;font-size:13.5px;flex:1;line-height:1.4}
+.note-card-preview{font-size:12.5px;color:var(--text3);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.note-card-footer{display:flex;align-items:center;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--border)}
+.note-card-meta{font-family:var(--mono);font-size:10px;color:var(--text3);flex:1}
+.note-expand-btn{font-size:12px;color:var(--green);cursor:pointer;font-family:var(--mono);background:none;border:none;padding:0}
+.note-actions{display:flex;gap:6px}
+
+/* Note modal overlay */
+.note-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.note-modal{background:var(--surface);border-radius:var(--r3);border:1px solid var(--border);width:100%;max-width:680px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
+.note-modal-header{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.note-modal-body{padding:20px 22px;overflow-y:auto;flex:1;white-space:pre-wrap;font-size:13.5px;line-height:1.8;color:var(--text)}
+.note-modal-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
+
+/* Use in study tools banner */
+.use-library-banner{background:var(--green-light);border:1px solid #A0C8A0;border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--green);display:flex;align-items:center;gap:10px;margin-bottom:14px;cursor:pointer;transition:all 0.12s}
+.use-library-banner:hover{background:#D4E8DA}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="logo">
+    <span class="logo-mark">NSU PA Hub</span>
+    <span class="logo-sub">Summer I · 2026</span>
+  </div>
+  <div class="nav">
+    <div class="nav-section">Overview</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('schedule',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Full Schedule
+      <span class="nav-badge" id="exam-badge">4</span>
+    </div>
+    <div class="nav-item" onclick="showPage('courses',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      My Courses
+    </div>
+
+    <div class="nav-item" onclick="showPage('courses',document.querySelectorAll('.nav-item')[3])">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Anatomy
+      <span class="nav-badge amber">4 exams</span>
+    </div>
+
+    <div class="nav-item" onclick="showPage('notes',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      My Notes Library
+    </div>
+    <div class="nav-section" style="margin-top:6px">Study Tools</div>
+    <div class="nav-item" onclick="showPage('flashcards',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Flashcards
+    </div>
+    <div class="nav-item" onclick="showPage('studyguide',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Study Guides
+    </div>
+    <div class="nav-item" onclick="showPage('podcast',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      Notes → Podcast
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sem-tag">NSU Fort Lauderdale · PA Program</div>
+    <div style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--mono)">7 courses · AI-powered hub</div>
+    <div class="key-status" id="key-status-btn" onclick="openKeyModal()">
+      <div class="api-key-dot" id="key-dot"></div>
+      <span id="key-status-lbl">AI: tap to connect</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ===== DASHBOARD ===== -->
+<div class="page active" id="page-dashboard">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Good morning, future PA ✦</div>
+      <div class="page-sub">NSU Summer I 2026 · 7 courses (5 loaded, 2 pending syllabi)</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="showPage('flashcards',document.querySelectorAll('.nav-item')[4])">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Quick Study
+    </button>
+  </div>
+  <div class="content">
+
+    <div class="g4 mb18">
+      <div class="stat"><div class="stat-lbl">Exams This Sem</div><div class="stat-val">18</div><span class="pill pill-r">Next in 15 days</span></div>
+      <div class="stat"><div class="stat-lbl">Quizzes (Med Img)</div><div class="stat-val">7</div><span class="pill pill-a">Quiz #1 Jun 8</span></div>
+      <div class="stat"><div class="stat-lbl">Anatomy Labs</div><div class="stat-val">19</div><span class="pill pill-b">Labs 1–2 this week</span></div>
+      <div class="stat"><div class="stat-lbl">Total Courses</div><div class="stat-val">7</div><span class="pill pill-g">2 syllabi pending</span></div>
+    </div>
+
+    <div class="g2" style="gap:18px">
+      <!-- Upcoming -->
+      <div class="card">
+        <div class="card-title">Upcoming Deadlines</div>
+        <div id="dash-events"></div>
+      </div>
+
+      <!-- Calendar -->
+      <div class="card">
+        <div class="card-title">June 2026</div>
+        <div class="cal-hdr"><div class="cal-dh">Su</div><div class="cal-dh">Mo</div><div class="cal-dh">Tu</div><div class="cal-dh">We</div><div class="cal-dh">Th</div><div class="cal-dh">Fr</div><div class="cal-dh">Sa</div></div>
+        <div class="cal-grid" id="cal-june"></div>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block"></span>Exam</span>
+          <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block"></span>Quiz</span>
+          <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block"></span>Lab/Practical</span>
+          <span style="font-size:11px;color:var(--text3);display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></span>Assignment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gap"></div>
+    <div class="sec-lbl">This Week's Focus</div>
+    <div class="g3">
+      <div class="card" style="border-left:3px solid #7A1A8B">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:3px">Anatomy</div>
+        <div style="font-weight:500;margin-bottom:6px">Clinical Anatomy</div>
+        <div style="font-size:12px;color:var(--text2)">Lab 1: Skull & Cervical Spinal Cord (May 26)<br>Lab 2: Contents of Skull & Neck (May 28)</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px">Exam 1 Head & Neck: Jun 12</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--red)">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:3px">PHS 5400</div>
+        <div style="font-weight:500;margin-bottom:6px">Physiology</div>
+        <div style="font-size:12px;color:var(--text2)">Smooth Muscle Physiology (Jun 4)<br>Sensory Transduction starts Jun 9</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px">Exam 1: Jun 16 · 100 pts</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--purple)">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:3px">Clinical Pathophysiology</div>
+        <div style="font-weight:500;margin-bottom:6px">Clinical Pathophysiology</div>
+        <div style="font-size:12px;color:var(--text2)">Exam #1 topics: Immunity, Inflammation, Neurology, Neoplasia</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px">EXAM #1: Jun 5 · 8–10 AM</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== SCHEDULE ===== -->
+<div class="page" id="page-schedule">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Full Schedule</div>
+      <div class="page-sub">All exams, quizzes, labs & assignments parsed from your syllabi</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="tabs">
+      <div class="tab active" onclick="filterSched('all',this)">All</div>
+      <div class="tab" onclick="filterSched('exam',this)">Exams</div>
+      <div class="tab" onclick="filterSched('quiz',this)">Quizzes</div>
+      <div class="tab" onclick="filterSched('lab',this)">Labs & Practicals</div>
+      <div class="tab" onclick="filterSched('assign',this)">Assignments</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Summer 2026 — All Courses</div>
+      <div id="full-sched"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COURSES ===== -->
+<div class="page" id="page-courses">
+  <div class="page-header">
+    <div>
+      <div class="page-title">My Courses</div>
+      <div class="page-sub">NSU PA Program · Summer I 2026 · 7 courses (6 loaded, 1 pending)</div>
+    </div>
+  </div>
+  <div class="content">
+
+    <div class="course-block mb12" style="border-color:var(--blue)">
+      <div class="c-num">PAC 5000 · 3 credits · Auditorium II-D</div>
+      <h3>Physical Diagnosis I</h3>
+      <div class="c-next">Faculty: Ridenoure, Covitz, Cherkiss, Kaszubski</div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text2)">
+        <strong style="font-weight:500">Grading:</strong> Written Midterm (Lec 1–5) · Written Final (Lec 6–10) · 4 Practical Exams · Annoto Quizzes (10%)<br>
+        <strong style="font-weight:500">Key dates:</strong> Practical 1: Jun 16 · Midterm Written: Jul 7 · Practical 2: Jun 30 · Practical 3: Jul 14 · Practical 4: Jul 28 · Final Written: Aug 5 · Final Practical: Aug 5
+      </div>
+      <div class="c-weight">History Assignment due Jun 2 · Videos due via Canvas same day as practical</div>
+    </div>
+
+    <div class="course-block mb12" style="border-color:var(--green)">
+      <div class="c-num">PAC 5001 · 2 credits · Auditorium II-D</div>
+      <h3>Introduction to the PA Profession</h3>
+      <div class="c-next">Faculty: Dr. Wheatley (Director), Dr. Swann, Prof. Cherkiss</div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text2)">
+        <strong style="font-weight:500">Grading:</strong> Quiz 1 (Modules 1–2): 20 pts · Quiz 2 (Modules 3–5): 20 pts · Discussion Post 1: 10 pts · Discussion Post 2: 10 pts · Final Group Presentation: 40 pts<br>
+        <strong style="font-weight:500">Key dates:</strong> Discussion Post #1 due May 31 · Quiz 1 due Jun 28 · Cultural competence assign due Jun 28 · Final Presentations Jul 13 · Quiz 2 due Jul 31
+      </div>
+      <div class="c-weight">75 pts minimum to pass · 5 pt deduction per unexcused absence · No makeup for final presentation</div>
+    </div>
+
+    <div class="course-block mb12" style="border-color:#9B3D9B">
+      <div class="c-num">PAC 5020 · 1 credit · Auditorium II-D</div>
+      <h3>Fundamentals of Medical Imaging</h3>
+      <div class="c-next">Faculty: Prof. Krayssa (Director), Shpritz, Mahn, Kaszubski, Krackov</div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text2)">
+        <strong style="font-weight:500">Grading:</strong> Quizzes #1–7 (35%) · Lab Attendance #1–5 (25%) · Final Exam (40%)<br>
+        <strong style="font-weight:500">Quiz dates:</strong> Q1: Jun 8 · Q2: Jun 12 · Q3: Jun 26 · Q4: Jul 6 · Q5: Jul 10 · Q7: Jul 24 · Final Exam: Aug 6<br>
+        <strong style="font-weight:500">Labs:</strong> Cardiopulmonary Jun 11 · GI Jun 24 · Renal Jul 1 · GU Jul 8 · MSK Jul 22
+      </div>
+      <div class="c-weight">No makeup quizzes · No makeup labs · 75% minimum to pass</div>
+    </div>
+
+    <div class="course-block mb12" style="border-color:var(--amber)">
+      <div class="c-num">PHS 5400 · 4 credits · Assembly I Building 2102RESN</div>
+      <h3>Physiology</h3>
+      <div class="c-next">Faculty: Merheb, Tao, Owens, Tadjalli, Lyons, Zagvazdin · Director: Dr. Mashukova</div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text2)">
+        <strong style="font-weight:500">Grading:</strong> 4 exams × 100 pts each = 400 total · Must earn ≥300 pts (75%) to pass · No extra credit<br>
+        <strong style="font-weight:500">Exam dates:</strong> Exam 1 (Lec 1–18): Jun 16 · Exam 2 (Lec 19–28): Jun 29 · Exam 3 (Lec 29–42): Jul 21 · Exam 4 (Lec 43–52): Aug 4
+      </div>
+      <div class="c-weight">Grade disputes must be in writing within 2 business days with 2 credible sources</div>
+    </div>
+
+    <div class="course-block mb12" style="border-color:var(--teal)">
+      <div class="c-num">Clinical Pathophysiology · Summer 2026</div>
+      <h3>Clinical Pathophysiology</h3>
+      <div class="c-next">Faculty: Ridenoure, Covitz, Wheatley, Kaszubski, Trotter, Garcia, Santiago, Krayssa, Mahn, Sorhage</div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text2)">
+        <strong style="font-weight:500">4 Exams:</strong> Exam 1 (Immunity, Inflammation, Neuro, Neoplasia, Wound Healing/Pain): Jun 5 · Exam 2 (MSK, Reproduction, Cardiology ×4): Jun 22 · Exam 3 (GI ×3, Endocrine ×3): Jul 13 · Exam 4 (Pulmonary ×3, Nephrology ×3): Aug 3
+      </div>
+      <div class="c-weight">Subject to change per course director</div>
+    </div>
+
+    <div class="course-block mb12" style="border-color:#7A1A8B">
+      <div class="c-num">Anatomy · Summer 2026 · AUD D2 + Anatomy Lab</div>
+      <h3>Clinical Anatomy</h3>
+      <div class="c-next">Faculty: Dr. Schwartz, Dr. Shoja, Dr. Ely, Dr. Snow, Dr. Rajput, Dr. De Leon, Dr. Kuttner, Dr. Singh</div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text2)">
+        <strong style="font-weight:500">4 Written + Practical Exams:</strong><br>
+        Exam 1 (Lec 1–10) Head & Neck: <strong style="font-weight:500">Jun 12</strong> · Written 10am–noon + Practical 1–3pm<br>
+        Exam 2 (Lec 9–16) Thorax & Abdomen: <strong style="font-weight:500">Jul 6</strong> · Written 10am–noon + Practical 1:10–3pm<br>
+        Exam 3 (Lec 18–21) Upper Extremity & Back: <strong style="font-weight:500">Jul 17</strong> · Written 10am–noon + Practical 1:10–3pm<br>
+        Exam 4 (Lec 22–26) Lower Extremity: <strong style="font-weight:500">Jul 31</strong> · Written 10am–noon + Practical 1:10–3pm
+      </div>
+      <div class="c-weight">19 labs total (Labs 1–6 Head/Neck · 7–12 Thorax/Abdomen/Pelvis · 13–15 Back/Upper Ext · 16–19 Lower Ext) · Required text: Moore's Clinically Oriented Anatomy</div>
+    </div>
+
+    <div class="course-block mb12" style="border-color:var(--teal);border-style:dashed">
+      <div class="c-num">Biomedical Principles · Summer 2026 · Syllabus pending</div>
+      <h3>Biomedical Principles <span style="font-size:12px;font-weight:400;color:var(--text3)">— awaiting syllabus</span></h3>
+      <div class="c-next">Upload your syllabus to populate exam dates and assignments</div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--text3);font-style:italic">
+        Dates, faculty, and grading will be added once the syllabus is uploaded.
+      </div>
+      <div class="c-weight" style="color:var(--teal)">⚠ Placeholder — upload syllabus to update</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div class="page" id="page-flashcards">
+  <div class="page-header">
+    <div><div class="page-title">Flashcards</div><div class="page-sub">AI-generated from your notes · click card to flip</div></div>
+  </div>
+  <div class="content">
+    <div class="tabs">
+      <div class="tab active" onclick="fcTab('gen',this)">Generate</div>
+      <div class="tab" onclick="fcTab('review',this)">Review Cards</div>
+    </div>
+
+    <div id="fc-gen">
+      <div class="card mb18">
+        <div class="card-title">Generate Flashcards</div>
+        <div id="fc-library-banner" class="use-library-banner" onclick="openLibraryPicker('fc')" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;flex-shrink:0"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span><strong style="font-weight:500">📚 You have notes saved</strong> — click to pull from your library instead of pasting</span>
+        </div>
+        <div class="mb12">
+          <label>Course / Topic</label>
+          <select id="fc-course-sel">
+            <option value="PHS 5400 Physiology">Physiology</option>
+            <option value="PAC 5000 Physical Diagnosis">Physical Diagnosis I</option>
+            <option value="PAC 5001 PA Profession">Intro to PA Profession</option>
+            <option value="PAC 5020 Medical Imaging">Medical Imaging</option>
+            <option value="Clinical Pathophysiology">Clinical Pathophysiology</option>
+            <option value="Clinical Anatomy">Anatomy — Clinical Anatomy</option>
+            <option value="Biomedical Principles">Biomedical Principles</option>
+          </select>
+        </div>
+        <div class="mb12">
+          <label>Specific topic within course</label>
+          <input type="text" id="fc-topic" placeholder="e.g. Cardiac action potentials, Salter-Harris fractures, RAAS...">
+        </div>
+        <div class="mb12">
+          <label>Paste notes or key concepts (optional — or I'll generate from the topic)</label>
+          <textarea id="fc-notes" placeholder="Paste lecture notes, textbook passages, or leave blank to generate from topic alone..."></textarea>
+        </div>
+        <div class="flex ic gap12 mb12">
+          <div class="f1"><label>Number of cards</label>
+            <select id="fc-count"><option value="5">5 cards</option><option value="10" selected>10 cards</option><option value="15">15 cards</option><option value="20">20 cards</option></select>
+          </div>
+          <div class="f1"><label>Card type</label>
+            <select id="fc-type"><option value="mixed">Mixed</option><option value="definitions">Definitions</option><option value="mechanisms">Mechanisms & pathways</option><option value="clinical">Clinical applications</option><option value="mnemonics">Mnemonics</option></select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="genFlashcards()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Generate with AI
+        </button>
+      </div>
+      <div id="fc-gen-loading" class="ai-loading" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6-8.5"/></svg>
+        <span>Generating flashcards</span><span class="dots"><span>.</span><span>.</span><span>.</span></span>
+      </div>
+      <div id="fc-gen-out"></div>
+    </div>
+
+    <div id="fc-review" style="display:none">
+      <div id="fc-no-cards" style="text-align:center;padding:40px;color:var(--text3);font-size:14px">Generate some cards first to review them here.</div>
+      <div id="fc-viewer" style="display:none">
+        <div class="fc-counter" id="fc-ctr">Card 1 of 10</div>
+        <div class="fc-scene" onclick="flipCard()">
+          <div class="fc-inner" id="fc-inner">
+            <div class="fc-face fc-front"><div class="fc-term" id="fc-front-txt"></div><div class="fc-hint">tap to reveal answer</div></div>
+            <div class="fc-face fc-back"><div class="fc-def" id="fc-back-txt"></div><div class="fc-hint" style="color:var(--green)">tap to go back</div></div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="btn btn-sm" onclick="prevCard()">← Prev</button>
+          <button class="btn btn-sm" style="background:var(--red-light);color:var(--red);border-color:#D0A0A0" onclick="markCard('hard')">Hard ✗</button>
+          <button class="btn btn-sm" style="background:var(--green-light);color:var(--green);border-color:#A0C8A0" onclick="markCard('easy')">Got it ✓</button>
+          <button class="btn btn-sm" onclick="nextCard()">Next →</button>
+        </div>
+        <div id="fc-progress-bar" style="height:4px;background:var(--surface2);border-radius:2px;margin-top:14px">
+          <div id="fc-prog-fill" style="height:100%;background:var(--green);border-radius:2px;transition:width 0.3s;width:0%"></div>
+        </div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-align:center;margin-top:5px" id="fc-score-lbl">0 / 0 mastered</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== STUDY GUIDE ===== -->
+<div class="page" id="page-studyguide">
+  <div class="page-header">
+    <div><div class="page-title">Study Guides</div><div class="page-sub">AI-generated comprehensive guides tailored to your upcoming exams</div></div>
+  </div>
+  <div class="content">
+    <div class="card mb18">
+      <div class="card-title">Generate Study Guide</div>
+      <div id="sg-library-banner" class="use-library-banner" onclick="openLibraryPicker('sg')" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;flex-shrink:0"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span><strong style="font-weight:500">📚 You have notes saved</strong> — click to pull from your library instead of pasting</span>
+      </div>
+      <div class="g2 mb12">
+        <div><label>Exam / Topic</label>
+          <select id="sg-exam">
+            <option value="">— Select an upcoming exam —</option>
+            <option value="Anatomy Exam 1: Head and Neck — Lectures 1-10 covering anatomical terminology, skull formation, intracranial cavity, meninges, CNS and ANS overview, neck fasciae and vessels, face and scalp, cranial nerves and parasympathetic nervous system">Anatomy Exam 1 — Head & Neck (Jun 12)</option>
+            <option value="Clinical Pathophysiology Exam 1: Immunity/Immunology, Inflammation, Neurology, Neoplasia, Wound Healing and Pain">Clinical Pathophysiology — Exam 1: Immunity, Inflammation, Neuro (Jun 5)</option>
+            <option value="PAC 5020 Medical Imaging Quiz 1: Introduction to Medical Imaging, Introduction to POCUS, POCUS Head Neck and Vascular">Med Imaging Quiz 1 — Intro to Imaging & POCUS (Jun 8)</option>
+            <option value="PAC 5000 Physical Diagnosis Practical Exam 1: General Survey, Vitals, Skin examination, HEENT Sign-Off">PAC 5000 Practical Exam 1 — General Survey, Vitals, Skin, HEENT (Jun 16)</option>
+            <option value="Physiology Exam 1 (Lectures 1-18): Cell physiology, membrane transport, body fluids, membrane potentials, synaptic transmission, skeletal/smooth muscle, sensory transduction, autonomic nervous system">PHS 5400 Exam 1 — Cell & Neuro Physiology (Jun 16)</option>
+            <option value="Anatomy Exam 2: Thorax and Abdomen — Lectures 9-16 covering thoracic wall, mediastinum, lungs, heart and great vessels, abdominal wall, inguinal canal, peritoneum, abdominal viscera, hepatobiliary system, retroperitoneum, urinary system, reproductive systems, pelvis and perineum">Anatomy Exam 2 — Thorax & Abdomen (Jul 6)</option>
+            <option value="Clinical Pathophysiology Exam 2: Musculoskeletal pathology, Reproduction, Cardiology (4 lectures)">Clinical Pathophysiology — Exam 2: MSK, Reproduction, Cardiology (Jun 22)</option>
+            <option value="Physiology Exam 2 (Lectures 19-28): Cardiovascular hemodynamics, cardiac electrophysiology, cardiac cycle, cardiac output, regulation of arterial pressure">PHS 5400 Exam 2 — Cardiovascular Physiology (Jun 29)</option>
+            <option value="Anatomy Exam 3: Upper Extremity and Back — Lectures 18-21 covering back, vertebrae, spinal cord, spinal meninges, pectoral and periscapular regions, shoulder, axilla, brachium, elbow, forearm, wrist and hand">Anatomy Exam 3 — Upper Extremity & Back (Jul 17)</option>
+            <option value="Clinical Pathophysiology Exam 3: Gastroenterology (3 lectures), Endocrinology (3 lectures)">Clinical Pathophysiology — Exam 3: GI & Endocrinology (Jul 13)</option>
+            <option value="Physiology Exam 3 (Lectures 29-42): GI system, endocrine system, respiratory physiology">PHS 5400 Exam 3 — GI, Endocrine, Respiratory (Jul 21)</option>
+            <option value="Anatomy Exam 4: Lower Extremity — Lectures 22-26 covering gluteal region, posterior thigh, femoral triangle, anterior and medial thigh compartments, hip and knee joints, posterior compartment of leg, anterior compartment of leg, foot">Anatomy Exam 4 — Lower Extremity (Jul 31)</option>
+            <option value="Clinical Pathophysiology Exam 4: Pulmonary (3 lectures), Nephrology (3 lectures)">Clinical Pathophysiology — Exam 4: Pulmonary & Nephrology (Aug 3)</option>
+            <option value="Physiology Exam 4 (Lectures 43-52): Renal physiology — nephron, glomerular filtration, tubular transport, water balance, sodium/potassium balance, acid-base balance, calcium and phosphate balance">PHS 5400 Exam 4 — Renal Physiology (Aug 4)</option>
+          </select>
+        </div>
+        <div><label>Course</label>
+          <select id="sg-course">
+            <option value="Physiology">Physiology</option>
+            <option value="Physical Diagnosis I">Physical Diagnosis I</option>
+            <option value="Intro to PA Profession">Intro to PA Profession</option>
+            <option value="Medical Imaging">Medical Imaging</option>
+            <option value="Clinical Pathophysiology">Clinical Pathophysiology</option>
+            <option value="Anatomy">Anatomy</option>
+            <option value="Biomed">Biomedical Principles (placeholder)</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb12"><label>Additional notes or topics to emphasize (optional)</label>
+        <textarea id="sg-notes" placeholder="Paste lecture notes, professor hints, or specific topics to focus on..."></textarea>
+      </div>
+      <div class="mb12"><label>Guide format</label>
+        <select id="sg-format" style="max-width:300px">
+          <option value="outline">Structured outline with key points</option>
+          <option value="clinical">Clinical pearls and applications</option>
+          <option value="compare">Compare/contrast tables (described)</option>
+          <option value="mnemonics">Mnemonics & memory aids</option>
+          <option value="questions">Practice questions with answers</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="genStudyGuide()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Generate Study Guide
+      </button>
+    </div>
+    <div id="sg-loading" class="ai-loading" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6-8.5"/></svg>
+      <span>Building your study guide</span><span class="dots"><span>.</span><span>.</span><span>.</span></span>
+    </div>
+    <div id="sg-output" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ===== PODCAST ===== -->
+<div class="page" id="page-podcast">
+  <div class="page-header">
+    <div><div class="page-title">Notes → Podcast</div><div class="page-sub">Turn your notes into a conversational audio study script</div></div>
+  </div>
+  <div class="content">
+    <div class="card mb18">
+      <div class="card-title">Generate Podcast Script</div>
+      <div id="pod-library-banner" class="use-library-banner" onclick="openLibraryPicker('pod')" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px;flex-shrink:0"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span><strong style="font-weight:500">📚 You have notes saved</strong> — click to pull from your library instead of pasting</span>
+      </div>
+      <div class="g2 mb12">
+        <div><label>Episode title</label>
+          <input type="text" id="pod-title" placeholder="e.g. Cardiac Physiology Deep Dive">
+        </div>
+        <div><label>Course</label>
+          <select id="pod-course">
+            <option value="Physiology">Physiology</option>
+            <option value="Physical Diagnosis I">Physical Diagnosis I</option>
+            <option value="Intro to PA Profession">Intro to PA Profession</option>
+            <option value="Medical Imaging">Medical Imaging</option>
+            <option value="Clinical Pathophysiology">Clinical Pathophysiology</option>
+            <option value="Anatomy">Anatomy</option>
+            <option value="Biomed">Biomedical Principles (placeholder)</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb12"><label>Your notes / content to convert</label>
+        <textarea id="pod-notes" style="min-height:120px" placeholder="Paste your lecture notes, slides summary, or key concepts to turn into a podcast..."></textarea>
+      </div>
+      <div class="flex ic gap12 mb12">
+        <div class="f1"><label>Format</label>
+          <select id="pod-format">
+            <option value="solo">Solo host — lecture style</option>
+            <option value="dialog" selected>Two-host dialogue</option>
+            <option value="interview">PA student interviews expert</option>
+          </select>
+        </div>
+        <div class="f1"><label>Target length</label>
+          <select id="pod-length"><option value="5">~5 min</option><option value="10" selected>~10 min</option><option value="20">~20 min</option></select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="genPodcast()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        Generate Podcast Script
+      </button>
+    </div>
+    <div id="pod-loading" class="ai-loading" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6-8.5"/></svg>
+      <span>Writing your podcast</span><span class="dots"><span>.</span><span>.</span><span>.</span></span>
+    </div>
+    <div id="pod-output" style="display:none">
+      <div class="pod-player mb18">
+        <div class="pod-title" id="pod-player-title">Episode</div>
+        <div class="pod-meta" id="pod-player-meta">NSU PA Study Hub · Summer 2026</div>
+        <div class="prog-bar"><div class="prog-fill" id="pod-prog" style="width:0%"></div></div>
+        <div class="time-row"><span id="pod-cur">0:00</span><span id="pod-tot">10:00</span></div>
+        <div class="player-ctrls">
+          <button class="ctrl-btn" onclick="podRewind()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.88"/></svg>
+          </button>
+          <button class="play-btn" id="pod-play-btn" onclick="togglePod()">
+            <svg id="pod-play-ico" viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px;margin-left:2px"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <button class="ctrl-btn" onclick="podFwd()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-3.88"/></svg>
+          </button>
+          <span class="spd-badge" onclick="podCycleSpeed()" id="pod-spd">1×</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:14px">Full Script</div>
+        <div id="pod-script"></div>
+        <div class="mt10"><button class="btn btn-sm" onclick="copyScript()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Script
+        </button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NOTES LIBRARY ===== -->
+<div class="page" id="page-notes">
+  <div class="page-header">
+    <div>
+      <div class="page-title">My Notes Library</div>
+      <div class="page-sub">Add lectures, PowerPoint content & notes — all study tools pull from here automatically</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="openAddNote()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Note / Lecture
+    </button>
+  </div>
+  <div class="content">
+
+    <!-- Add note panel -->
+    <div id="add-note-panel" style="display:none" class="card mb18">
+      <div class="card-title">Add Content to Library</div>
+      <div class="g2 mb12">
+        <div>
+          <label>Course</label>
+          <select id="note-course">
+            <option value="Anatomy">Anatomy</option>
+            <option value="Physiology">Physiology</option>
+            <option value="Physical Diagnosis I">Physical Diagnosis I</option>
+            <option value="Intro to PA Profession">Intro to PA Profession</option>
+            <option value="Medical Imaging">Medical Imaging</option>
+            <option value="Clinical Pathophysiology">Clinical Pathophysiology</option>
+            <option value="Biomed">Biomedical Principles (placeholder)</option>
+          </select>
+        </div>
+        <div>
+          <label>Title (e.g. "Lecture 3 — Cardiac Cycle" or "Week 2 PPT")</label>
+          <input type="text" id="note-title" placeholder="e.g. Lecture 7 — Head & Neck Cranial Nerves">
+        </div>
+      </div>
+      <div class="mb12">
+        <label>Content — paste lecture notes, PowerPoint text, or type your own notes</label>
+        <textarea id="note-content" style="min-height:180px" placeholder="Paste your PowerPoint slides, lecture notes, textbook summaries, or anything you want to study from...&#10;&#10;Tip: In PowerPoint, use Edit → Select All → Copy to grab all slide text at once."></textarea>
+      </div>
+      <div class="flex ic gap8">
+        <button class="btn btn-primary" onclick="saveNote()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save to Library
+        </button>
+        <button class="btn btn-sm" onclick="document.getElementById('add-note-panel').style.display='none'">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Filter by course -->
+    <div class="flex ic gap8 mb18" style="flex-wrap:wrap">
+      <span style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px">Filter:</span>
+      <button class="note-filter-btn active" onclick="filterNotes('all',this)">All</button>
+      <button class="note-filter-btn" onclick="filterNotes('Anatomy',this)">Anatomy</button>
+      <button class="note-filter-btn" onclick="filterNotes('Physiology',this)">Physiology</button>
+      <button class="note-filter-btn" onclick="filterNotes('Physical Diagnosis I',this)">Physical Dx I</button>
+      <button class="note-filter-btn" onclick="filterNotes('Intro to PA Profession',this)">Intro to PA</button>
+      <button class="note-filter-btn" onclick="filterNotes('Medical Imaging',this)">Med Imaging</button>
+      <button class="note-filter-btn" onclick="filterNotes('Clinical Pathophysiology',this)">Clin Path</button>
+      <button class="note-filter-btn" onclick="filterNotes('Biomed',this)">Biomed</button>
+    </div>
+
+    <!-- Empty state -->
+    <div id="notes-empty" class="card" style="text-align:center;padding:50px 30px">
+      <div style="font-size:28px;margin-bottom:12px;opacity:0.4">📚</div>
+      <div style="font-weight:500;margin-bottom:6px;color:var(--text2)">Your library is empty</div>
+      <div style="font-size:13px;color:var(--text3);margin-bottom:18px;max-width:360px;margin-left:auto;margin-right:auto">Add your first lecture or paste PowerPoint content — once saved, every study tool (Flashcards, Study Guides, Podcasts) can pull from it automatically.</div>
+      <button class="btn btn-primary btn-sm" onclick="openAddNote()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add First Note
+      </button>
+    </div>
+
+    <!-- Notes grid -->
+    <div id="notes-grid" style="display:none;display:grid;grid-template-columns:1fr 1fr;gap:14px"></div>
+
+  </div>
+</div>
+<!-- API KEY MODAL (injected by JS) -->
+
+</main>
+</div>
+
+<script>
+// ===== DATA — extracted from your syllabi =====
+const TODAY = new Date(2026,4,21); // May 21 2026
+
+const EVENTS = [
+  // PAC 5001
+  {name:'Discussion Post #1 due',course:'Intro to PA Profession',chip:'course-chip-intro',date:new Date(2026,4,31),type:'assign'},
+  // PAC 5000
+  {name:'History Assignment due (Canvas)',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,5,2),type:'assign'},
+  // Clin Path
+  {name:'EXAM #1 — Immunity, Inflammation, Neurology, Neoplasia, Wound Healing',course:'Clinical Pathophysiology',chip:'course-chip-clinpath',date:new Date(2026,5,5),type:'exam'},
+  // Med Imaging
+  {name:'QUIZ #1 — Intro to Med Imaging, Intro to POCUS, POCUS Head/Neck/Vascular',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,5,8),type:'quiz'},
+  // Phys Dx Lab
+  {name:'LAB: Head & Eye Exam',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,5,9),type:'lab'},
+  // Med Imaging Lab
+  {name:'LAB: Cardiopulmonary Imaging',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,5,11),type:'lab'},
+  // Med Imaging Quiz 2
+  {name:'QUIZ #2 — Cardiopulmonary Imaging & POCUS',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,5,12),type:'quiz'},
+  // PAC 5001
+  {name:'PAC 5001: PAs in Primary Care (Recorded)',course:'Intro to PA Profession',chip:'course-chip-intro',date:new Date(2026,5,12),type:'assign'},
+  // PAC 5000 Practical 1
+  {name:'PRACTICAL EXAM 1 — General Survey, Vitals, Skin, HEENT (Video due Canvas)',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,5,16),type:'practical'},
+  // Physiology Exam 1
+  {name:'EXAM 1 — Cell Physiology, Neurophysiology, Muscle Physiology (Lec 1–18)',course:'Physiology',chip:'course-chip-physio',date:new Date(2026,5,16),type:'exam'},
+  // Med Imaging Lecture
+  {name:'Lecture: Gastrointestinal Imaging',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,5,17),type:'lab'},
+  // Clin Path Exam 2
+  {name:'EXAM #2 — MSK, Reproduction, Cardiology (×4)',course:'Clinical Pathophysiology',chip:'course-chip-clinpath',date:new Date(2026,5,22),type:'exam'},
+  // Med Imaging
+  {name:'LAB: Gastrointestinal Imaging',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,5,24),type:'lab'},
+  // Med Imaging Quiz 3
+  {name:'QUIZ #3 — GI Imaging & GI POCUS',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,5,26),type:'quiz'},
+  // PAC 5001 Quiz 1
+  {name:'Quiz #1 (Modules 1–2) due 11:59 PM',course:'Intro to PA Profession',chip:'course-chip-intro',date:new Date(2026,5,28),type:'assign'},
+  // PAC 5001 Cultural competence
+  {name:'Cultural Competence Assignment due 11:59 PM',course:'Intro to PA Profession',chip:'course-chip-intro',date:new Date(2026,5,28),type:'assign'},
+  // Physiology Exam 2
+  {name:'EXAM 2 — Cardiovascular Physiology (Lec 19–28)',course:'Physiology',chip:'course-chip-physio',date:new Date(2026,5,29),type:'exam'},
+  // PAC 5000 Practical 2
+  {name:'PRACTICAL EXAM 2 — Lung, Cardio & Peripheral Vascular Sign-Off',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,5,30),type:'practical'},
+  // Med Imaging Quiz 4
+  {name:'QUIZ #4 — Renal Imaging & Renal POCUS',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,6,6),type:'quiz'},
+  // PAC 5000 Midterm
+  {name:'MIDTERM WRITTEN EXAM — Lectures 1–5',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,6,7),type:'exam'},
+  // Med Imaging Lab GU
+  {name:'LAB: Male/Female Genitourinary Imaging',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,6,8),type:'lab'},
+  // Med Imaging Quiz 5
+  {name:'QUIZ #5 — Male & Female GU Imaging & POCUS',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,6,10),type:'quiz'},
+  // Clin Path Exam 3
+  {name:'EXAM #3 — GI (×3) & Endocrinology (×3)',course:'Clinical Pathophysiology',chip:'course-chip-clinpath',date:new Date(2026,6,13),type:'exam'},
+  // PAC 5001 Final Presentations
+  {name:'Final Group Presentations (Live, Aud D2)',course:'Intro to PA Profession',chip:'course-chip-intro',date:new Date(2026,6,13),type:'exam'},
+  // PAC 5000 Practical 3
+  {name:'PRACTICAL EXAM 3 — Abdomen & MSK Sign-Off',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,6,14),type:'practical'},
+  // Physiology Exam 3
+  {name:'EXAM 3 — GI, Endocrine, Respiratory Physiology (Lec 29–42)',course:'Physiology',chip:'course-chip-physio',date:new Date(2026,6,21),type:'exam'},
+  // Med Imaging Lab MSK
+  {name:'LAB: Musculoskeletal Imaging',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,6,22),type:'lab'},
+  // Med Imaging Quiz 7
+  {name:'QUIZ #7 — MSK Imaging Part 2',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,6,24),type:'quiz'},
+  // PAC 5001 Quiz 2
+  {name:'Quiz #2 (Modules 3–5) due 11:59 PM',course:'Intro to PA Profession',chip:'course-chip-intro',date:new Date(2026,6,31),type:'assign'},
+  // PAC 5000 Practical 4
+  {name:'PRACTICAL EXAM 4 — Neurological Sign-Off',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,6,28),type:'practical'},
+  // Clin Path Exam 4
+  {name:'EXAM #4 — Pulmonary (×3) & Nephrology (×3)',course:'Clinical Pathophysiology',chip:'course-chip-clinpath',date:new Date(2026,7,3),type:'exam'},
+  // Physiology Exam 4
+  {name:'EXAM 4 — Renal Physiology (Lec 43–52)',course:'Physiology',chip:'course-chip-physio',date:new Date(2026,7,4),type:'exam'},
+  // PAC 5000 Finals
+  {name:'FINAL WRITTEN EXAM — Lectures 6–10',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,7,5),type:'exam'},
+  {name:'FINAL PRACTICAL EXAM',course:'Physical Diagnosis I',chip:'course-chip-phyddx',date:new Date(2026,7,5),type:'practical'},
+  // Med Imaging Final
+  {name:'FINAL EXAM — Cumulative (50 questions)',course:'Medical Imaging',chip:'course-chip-imaging',date:new Date(2026,7,6),type:'exam'},
+
+  // ANATOMY — extracted from 2026_PA_Anatomy_Course_Syllabus.pdf
+  {name:'LAB 1 — Skull, Neck Vertebrae, Brain & Cervical Spinal Cord',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,4,26),type:'lab'},
+  {name:'LAB 2 — Contents of Skull, Anatomical Regions of Neck',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,4,28),type:'lab'},
+  {name:'LAB 3 — Scalp, Face, Temporal & Parotideomasseteric Regions',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,2),type:'lab'},
+  {name:'LAB 4 — Upper Part of Neck, Coronal Section Head & Neck',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,4),type:'lab'},
+  {name:'LAB 5 — Carotid/Vertebrobasilar Systems, Cranial Nerves, Ear & Orbit',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,9),type:'lab'},
+  {name:'LAB 6 — Review of Head & Neck Anatomy',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,11),type:'lab'},
+  {name:'EXAM 1 + PRACTICAL — Head & Neck (Lectures 1–10)',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,12),type:'exam'},
+  {name:'LAB 7 — Thorax: Thoracic Wall/Cavity, Mediastinum, Lungs',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,16),type:'lab'},
+  {name:'LAB 8 — Heart and Great Vessels',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,18),type:'lab'},
+  {name:'LAB 9 — Abdominal Wall, Peritoneum, Viscera, Hepatobiliary',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,23),type:'lab'},
+  {name:'LAB 10 — Retroperitoneum, Abdominal Aorta, Portal Venous, Urinary',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,25),type:'lab'},
+  {name:'LAB 11 — Pelvis, Perineum, Reproductive Systems',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,5,30),type:'lab'},
+  {name:'LAB 12 — Review: Thorax, Abdomen & Pelvis',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,2),type:'lab'},
+  {name:'EXAM 2 + PRACTICAL — Thorax & Abdomen (Lectures 9–16)',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,6),type:'exam'},
+  {name:'LAB 13 — Back, Spine, Pectoral, Periscapular & Shoulder',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,7),type:'lab'},
+  {name:'LAB 14 — Axilla, Brachium, Elbow, Forearm, Wrist & Hand',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,14),type:'lab'},
+  {name:'LAB 15 — Review: Back & Upper Extremity',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,16),type:'lab'},
+  {name:'EXAM 3 + PRACTICAL — Upper Extremity & Back (Lectures 18–21)',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,17),type:'exam'},
+  {name:'LAB 16 — Gluteal Region, Posterior Thigh, Blood Vessels of Thigh',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,21),type:'lab'},
+  {name:'LAB 17 — Anterior/Medial Thigh, Hip & Knee Joints',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,23),type:'lab'},
+  {name:'LAB 18 — Compartments & Neurovasculature of Leg, Foot',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,28),type:'lab'},
+  {name:'LAB 19 — Review: Lower Extremity',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,30),type:'lab'},
+  {name:'EXAM 4 + PRACTICAL — Lower Extremity (Lectures 22–26)',course:'Anatomy',chip:'course-chip-anatomy',date:new Date(2026,6,31),type:'exam'},
+
+  // BIOMEDICAL PRINCIPLES — placeholder (syllabus not yet received)
+  {name:'⚠ Biomedical Principles — syllabus not yet uploaded (add dates manually)',course:'Biomed',chip:'course-chip-biomed',date:new Date(2026,7,9),type:'assign'},
+];
+
+EVENTS.sort((a,b)=>a.date-b.date);
+
+function dayLabel(ev){
+  const diff=Math.ceil((ev.date-TODAY)/(1000*60*60*24));
+  if(diff<0)return{text:'past',cls:'days-past'};
+  if(diff===0)return{text:'TODAY',cls:'days-urgent'};
+  if(diff<=3)return{text:`in ${diff}d`,cls:'days-urgent'};
+  if(diff<=10)return{text:`in ${diff}d`,cls:'days-soon'};
+  return{text:`in ${diff}d`,cls:'days-ok'};
+}
+function dotCls(type){return{exam:'dot-exam',quiz:'dot-quiz',lab:'dot-lab',assign:'dot-assign',practical:'dot-practical'}[type]||'dot-assign'}
+function fmtDate(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+
+function renderEvents(container,list,limit=999){
+  const future=list.filter(e=>e.date>=TODAY);
+  const shown=future.slice(0,limit);
+  if(!shown.length){container.innerHTML='<div style="color:var(--text3);font-size:13px;padding:8px 0">No upcoming events</div>';return}
+  container.innerHTML=shown.map(ev=>{
+    const dl=dayLabel(ev);
+    return`<div class="ev-row">
+      <div class="ev-date">${fmtDate(ev.date)}</div>
+      <div class="ev-dot ${dotCls(ev.type)}"></div>
+      <div class="ev-name">${ev.name}</div>
+      <span class="ev-course ${ev.chip}">${ev.course}</span>
+      <div class="ev-days ${dl.cls}">${dl.text}</div>
+    </div>`;
+  }).join('');
+}
+
+// Build calendar for June 2026
+function buildJuneCal(){
+  const cal=document.getElementById('cal-june');
+  if(!cal)return;
+  // June 2026: Jun 1 = Monday (day 1)
+  const examDays=[5,16,22,29,30];
+  const quizDays=[8,12,26];
+  const labDays=[2,9,11,18,24,25];
+  const assignDays=[2,28];
+  let html='';
+  // Padding (Mon=1, so no padding needed for Sun-col if Jun 1 = Mon)
+  // Actually June 1 2026 = Monday. Sun=0, so 1 empty cell
+  html+='<div class="cal-day other-month">25</div>';
+  for(let d=1;d<=30;d++){
+    let cls='cal-day';
+    if(examDays.includes(d))cls+=' has-exam';
+    else if(quizDays.includes(d))cls+=' has-quiz';
+    else if(labDays.includes(d))cls+=' has-lab';
+    else if(assignDays.includes(d))cls+=' has-assign';
+    html+=`<div class="${cls}">${d}</div>`;
+  }
+  // Fill remaining
+  const filled=1+30;
+  const remainder=(7-filled%7)%7;
+  for(let d=1;d<=remainder;d++)html+=`<div class="cal-day other-month">${d}</div>`;
+  cal.innerHTML=html;
+}
+
+// NAV
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el&&el.classList)el.classList.add('active');
+}
+
+// Schedule filter
+let schedFilter='all';
+function filterSched(f,el){
+  schedFilter=f;
+  document.querySelectorAll('#page-schedule .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderFullSched();
+}
+function renderFullSched(){
+  const el=document.getElementById('full-sched');
+  const list=schedFilter==='all'?EVENTS:EVENTS.filter(e=>e.type===schedFilter||(schedFilter==='lab'&&e.type==='practical'));
+  if(!list.length){el.innerHTML='<div style="color:var(--text3);padding:12px 0;font-size:13px">No events in this category.</div>';return}
+  el.innerHTML=list.map(ev=>{
+    const dl=dayLabel(ev);
+    return`<div class="ev-row">
+      <div class="ev-date">${ev.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>
+      <div class="ev-dot ${dotCls(ev.type)}"></div>
+      <div class="ev-name">${ev.name}</div>
+      <span class="ev-course ${ev.chip}">${ev.course}</span>
+      <div class="ev-days ${dl.cls}">${dl.text}</div>
+    </div>`;
+  }).join('');
+}
+
+// ===== FLASHCARDS =====
+let fcCards=[];let fcIdx=0;let fcScores=[];
+function fcTab(t,el){
+  document.querySelectorAll('#page-flashcards .tab').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('fc-gen').style.display=t==='gen'?'block':'none';
+  document.getElementById('fc-review').style.display=t==='review'?'block':'none';
+  if(t==='review')refreshFCReview();
+}
+function refreshFCReview(){
+  const noc=document.getElementById('fc-no-cards');
+  const viewer=document.getElementById('fc-viewer');
+  if(fcCards.length===0){noc.style.display='block';viewer.style.display='none'}
+  else{noc.style.display='none';viewer.style.display='block';showCard()}
+}
+function showCard(){
+  if(!fcCards.length)return;
+  const c=fcCards[fcIdx];
+  document.getElementById('fc-front-txt').textContent=c.term;
+  document.getElementById('fc-back-txt').textContent=c.def;
+  document.getElementById('fc-inner').classList.remove('flipped');
+  document.getElementById('fc-ctr').textContent=`Card ${fcIdx+1} of ${fcCards.length}`;
+  const mastered=fcScores.filter(s=>s==='easy').length;
+  const prog=fcCards.length?mastered/fcCards.length*100:0;
+  document.getElementById('fc-prog-fill').style.width=prog+'%';
+  document.getElementById('fc-score-lbl').textContent=`${mastered} / ${fcCards.length} mastered`;
+}
+function flipCard(){document.getElementById('fc-inner').classList.toggle('flipped')}
+function nextCard(){fcIdx=(fcIdx+1)%fcCards.length;showCard()}
+function prevCard(){fcIdx=(fcIdx-1+fcCards.length)%fcCards.length;showCard()}
+function markCard(s){if(fcCards.length)fcScores[fcIdx]=s;nextCard()}
+
+async function genFlashcards(){
+  const course=document.getElementById('fc-course-sel').value;
+  const topic=document.getElementById('fc-topic').value;
+  const notes=document.getElementById('fc-notes').value;
+  const count=document.getElementById('fc-count').value;
+  const type=document.getElementById('fc-type').value;
+  if(!topic&&!notes){alert('Please enter a topic or paste some notes.');return}
+  document.getElementById('fc-gen-loading').style.display='flex';
+  document.getElementById('fc-gen-out').innerHTML='';
+  const prompt=`You are a medical education expert helping a first-semester PA student at NSU Fort Lauderdale.
+Generate exactly ${count} flashcards for: ${course} — ${topic||'general topics'}.
+Card type focus: ${type}.
+${notes?`Based on these notes:\n${notes.slice(0,3000)}`:'Generate based on standard medical curriculum for this topic.'}
+
+Respond ONLY with a JSON array, no markdown fences, no other text. Format:
+[{"term":"...","def":"..."},...]
+Make cards clinically relevant, PA-exam appropriate, and specific. Include mnemonics where helpful.`;
+
+  try{
+    const data = await aiRequest([{role:'user',content:prompt}]);
+    const raw=data.content[0].text.replace(/```json|```/g,'').trim();
+    fcCards=JSON.parse(raw);
+    fcScores=new Array(fcCards.length).fill(null);
+    fcIdx=0;
+    document.getElementById('fc-gen-out').innerHTML=`<div style="background:var(--green-light);border:1px solid #A0C8A0;border-radius:var(--r);padding:12px 16px;font-size:13px;color:var(--green)">✓ Generated ${fcCards.length} flashcards for <strong>${topic||course}</strong> — go to the Review tab to study them!</div>`;
+    document.getElementById('exam-badge').textContent=fcCards.length;
+  }catch(e){
+    document.getElementById('fc-gen-out').innerHTML=`<div style="background:var(--red-light);border:1px solid #D0A0A0;border-radius:var(--r);padding:12px 16px;font-size:13px;color:var(--red)">Error generating cards. Check your connection and try again.</div>`;
+  }
+  document.getElementById('fc-gen-loading').style.display='none';
+}
+
+// ===== STUDY GUIDE =====
+async function genStudyGuide(){
+  const exam=document.getElementById('sg-exam').value;
+  const course=document.getElementById('sg-course').value;
+  const notes=document.getElementById('sg-notes').value;
+  const format=document.getElementById('sg-format').value;
+  if(!exam){alert('Please select an exam from the dropdown.');return}
+  document.getElementById('sg-loading').style.display='flex';
+  document.getElementById('sg-output').style.display='none';
+
+  const fmtDesc={outline:'structured outline with numbered sections and bullet points',clinical:'clinical pearls, red flags, and real-world applications',compare:'compare/contrast analysis of related concepts',mnemonics:'mnemonics, acronyms, and memory tricks',questions:'10-15 practice questions with detailed explanations'}[format];
+
+  const prompt=`You are an expert PA educator helping a first-semester NSU PA student ace an upcoming exam.
+Course: ${course}
+Exam content: ${exam}
+${notes?`Additional context/notes:\n${notes.slice(0,2000)}`:''}
+
+Create a comprehensive study guide in ${fmtDesc} format.
+- Make it detailed but scannable
+- Highlight HIGH-YIELD concepts a PA student must know
+- Include clinical correlations where relevant
+- Use clear headers and organization
+- Aim for thorough coverage a student can review in 30-60 minutes`;
+
+  try{
+    const data = await aiRequest([{role:'user',content:prompt}]);
+    const text=data.content[0].text;
+    const el=document.getElementById('sg-output');
+    el.innerHTML=`<div class="card"><div style="font-family:var(--serif);font-size:20px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">${course} — ${exam.split(':')[0]}</div><div style="white-space:pre-wrap;font-size:13.5px;line-height:1.8;color:var(--text)">${text}</div><div style="margin-top:16px"><button class="btn btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('sg-output').innerText)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy Guide</button></div></div>`;
+    el.style.display='block';
+  }catch(e){
+    document.getElementById('sg-output').innerHTML=`<div style="color:var(--red);padding:12px">${e.message||'Error. Please try again.'}</div>`;
+    document.getElementById('sg-output').style.display='block';
+  }
+  document.getElementById('sg-loading').style.display='none';
+}
+
+// ===== PODCAST =====
+let podPlaying=false,podTime=0,podTotal=600,podTimer=null,podSpeed=1,podScript='';
+function togglePod(){
+  podPlaying=!podPlaying;
+  const ico=document.getElementById('pod-play-ico');
+  if(podPlaying){
+    ico.innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    podTimer=setInterval(()=>{
+      podTime=Math.min(podTime+podSpeed,podTotal);
+      const p=podTime/podTotal*100;
+      document.getElementById('pod-prog').style.width=p+'%';
+      document.getElementById('pod-cur').textContent=fmtTime(podTime);
+      if(podTime>=podTotal){clearInterval(podTimer);podPlaying=false;ico.innerHTML='<polygon points="5 3 19 12 5 21 5 3"/>'}
+    },1000);
+  }else{clearInterval(podTimer);ico.innerHTML='<polygon points="5 3 19 12 5 21 5 3"/>'}
+}
+function podRewind(){podTime=Math.max(0,podTime-15);document.getElementById('pod-prog').style.width=(podTime/podTotal*100)+'%';document.getElementById('pod-cur').textContent=fmtTime(podTime)}
+function podFwd(){podTime=Math.min(podTotal,podTime+15);document.getElementById('pod-prog').style.width=(podTime/podTotal*100)+'%';document.getElementById('pod-cur').textContent=fmtTime(podTime)}
+function podCycleSpeed(){const speeds=[1,1.25,1.5,2];const i=speeds.indexOf(podSpeed);podSpeed=speeds[(i+1)%speeds.length];document.getElementById('pod-spd').textContent=podSpeed+'×'}
+function fmtTime(s){return`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`}
+function copyScript(){navigator.clipboard.writeText(podScript)}
+
+async function genPodcast(){
+  const title=document.getElementById('pod-title').value||'Study Session';
+  const course=document.getElementById('pod-course').value;
+  const notes=document.getElementById('pod-notes').value;
+  const format=document.getElementById('pod-format').value;
+  const length=document.getElementById('pod-length').value;
+  if(!notes){alert('Please paste some notes or content to convert.');return}
+  document.getElementById('pod-loading').style.display='flex';
+  document.getElementById('pod-output').style.display='none';
+
+  const fmtInstr=format==='solo'?'Write as a single host speaking directly to a PA student, teaching-style.'
+    :format==='dialog'?'Write as a natural back-and-forth between two PA students studying together — Alex and Jordan. Keep the dialogue realistic, include moments of confusion, clarification, and "aha" moments.'
+    :'Write as an interview where a PA student (the host) asks an expert clinician questions about the topic.';
+
+  const prompt=`Create a ~${length}-minute podcast script for PA students.
+Title: "${title}"
+Course: ${course}
+Format: ${fmtInstr}
+
+Content to cover:
+${notes.slice(0,3000)}
+
+Structure: Opening hook → Core content broken into clear segments → Clinical pearls → Quick recap → Closing.
+Make it engaging, accurate, and useful for active studying. Include natural transitions.
+Label each speaker clearly (e.g., ALEX: / JORDAN: or HOST: / EXPERT:).`;
+
+  try{
+    const data = await aiRequest([{role:'user',content:prompt}]);
+    podScript=data.content[0].text;
+    document.getElementById('pod-player-title').textContent=title;
+    document.getElementById('pod-player-meta').textContent=`${course} · ~${length} min`;
+    podTotal=parseInt(length)*60;podTime=0;
+    document.getElementById('pod-tot').textContent=fmtTime(podTotal);
+    document.getElementById('pod-cur').textContent='0:00';
+    document.getElementById('pod-prog').style.width='0%';
+
+    // Render script with speaker bubbles
+    const lines=podScript.split('\n').filter(l=>l.trim());
+    let html='';
+    lines.forEach(line=>{
+      if(line.match(/^(ALEX|HOST|STUDENT):/i)){
+        html+=`<div class="script-bubble bub-host"><div class="bub-spk" style="color:var(--green)">🎙 ${line.split(':')[0]}</div>${line.slice(line.indexOf(':')+1).trim()}</div>`;
+      }else if(line.match(/^(JORDAN|EXPERT|CO-HOST|COHOST):/i)){
+        html+=`<div class="script-bubble bub-co"><div class="bub-spk" style="color:var(--blue)">🎙 ${line.split(':')[0]}</div>${line.slice(line.indexOf(':')+1).trim()}</div>`;
+      }else{
+        html+=`<div style="font-size:13px;color:var(--text3);font-style:italic;margin:6px 0 4px;font-family:var(--mono);font-size:10px;letter-spacing:0.5px;text-transform:uppercase">${line}</div>`;
+      }
+    });
+    document.getElementById('pod-script').innerHTML=html;
+    document.getElementById('pod-output').style.display='block';
+  }catch(e){
+    document.getElementById('pod-output').innerHTML='<div style="color:var(--red)">Error. Please try again.</div>';
+    document.getElementById('pod-output').style.display='block';
+  }
+  document.getElementById('pod-loading').style.display='none';
+}
+
+// ===== NOTES LIBRARY =====
+let NOTES = []; // {id, course, title, content, date, wordCount}
+let notesFilter = 'all';
+let activeModal = null;
+
+const COURSE_COLORS = {
+  'Anatomy':'#F0EAF5;color:#5A1A7A',
+  'Physiology':'#F5EDD8;color:#6B4A00',
+  'Physical Diagnosis I':'#E6EBF5;color:#163766',
+  'Intro to PA Profession':'#E6F0EA;color:#1E5C35',
+  'Medical Imaging':'#F5EAF0;color:#6B1A5A',
+  'Clinical Pathophysiology':'#EDF0F5;color:#2A3D6B',
+  'Biomed':'#E0F0F0;color:#0A5C5C',
+};
+
+function getCourseStyle(course){return COURSE_COLORS[course]||'#EEECEA;color:#5A5750';}
+
+function openAddNote(){
+  document.getElementById('add-note-panel').style.display='block';
+  document.getElementById('note-title').value='';
+  document.getElementById('note-content').value='';
+  document.getElementById('note-title').focus();
+  document.getElementById('add-note-panel').scrollIntoView({behavior:'smooth'});
+}
+
+function saveNote(){
+  const course=document.getElementById('note-course').value;
+  const title=document.getElementById('note-title').value.trim();
+  const content=document.getElementById('note-content').value.trim();
+  if(!title){alert('Please add a title for this note.');return;}
+  if(!content){alert('Please add some content.');return;}
+  const note={
+    id:Date.now(),
+    course,title,content,
+    date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
+    wordCount:content.split(/\s+/).filter(Boolean).length
+  };
+  NOTES.unshift(note);
+  document.getElementById('add-note-panel').style.display='none';
+  renderNotesGrid();
+  updateLibraryBanners();
+}
+
+function filterNotes(f,el){
+  notesFilter=f;
+  document.querySelectorAll('.note-filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderNotesGrid();
+}
+
+function renderNotesGrid(){
+  const grid=document.getElementById('notes-grid');
+  const empty=document.getElementById('notes-empty');
+  const filtered=notesFilter==='all'?NOTES:NOTES.filter(n=>n.course===notesFilter);
+  if(!NOTES.length){empty.style.display='block';grid.style.display='none';return;}
+  empty.style.display='none';
+  grid.style.display='grid';
+  if(!filtered.length){
+    grid.innerHTML=`<div class="card" style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text3)">No notes for this course yet. <span style="color:var(--green);cursor:pointer" onclick="openAddNote()">Add one →</span></div>`;
+    return;
+  }
+  grid.innerHTML=filtered.map(note=>{
+    const cs=getCourseStyle(note.course);
+    const preview=note.content.slice(0,200).replace(/\n/g,' ');
+    return`<div class="note-card" id="note-${note.id}">
+      <div class="note-card-header">
+        <span class="note-course-tag" style="background:${cs.split(';')[0]};${cs.split(';')[1]}">${note.course}</span>
+        <div class="note-card-title">${note.title}</div>
+      </div>
+      <div class="note-card-preview">${preview}${note.content.length>200?'…':''}</div>
+      <div class="note-card-footer">
+        <span class="note-card-meta">${note.date} · ${note.wordCount.toLocaleString()} words</span>
+        <div class="note-actions">
+          <button class="btn btn-sm" style="font-size:11px;padding:4px 10px" onclick="viewNote(${note.id})">View</button>
+          <button class="btn btn-sm" style="font-size:11px;padding:4px 10px;background:var(--green-light);color:var(--green);border-color:#A0C8A0" onclick="useNoteInTools(${note.id})">Use in Tools ↗</button>
+          <button class="btn btn-sm" style="font-size:11px;padding:4px 10px;background:var(--red-light);color:var(--red);border-color:#D0A0A0" onclick="deleteNote(${note.id})">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function viewNote(id){
+  const note=NOTES.find(n=>n.id===id);
+  if(!note)return;
+  const cs=getCourseStyle(note.course);
+  const bg=document.createElement('div');
+  bg.className='note-modal-bg';
+  bg.id='note-modal-bg';
+  bg.innerHTML=`
+    <div class="note-modal">
+      <div class="note-modal-header">
+        <span class="note-course-tag" style="background:${cs.split(';')[0]};${cs.split(';')[1]}">${note.course}</span>
+        <div style="flex:1;font-weight:500;font-size:15px">${note.title}</div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--text3)">${note.wordCount.toLocaleString()} words</span>
+        <button class="btn btn-sm" onclick="closeModal()" style="margin-left:10px">✕ Close</button>
+      </div>
+      <div class="note-modal-body">${note.content}</div>
+      <div class="note-modal-footer">
+        <button class="btn btn-primary btn-sm" onclick="useNoteInTools(${note.id});closeModal()">Use in Flashcards ↗</button>
+        <button class="btn btn-sm" onclick="useNoteInStudyGuide(${note.id});closeModal()">Use in Study Guide ↗</button>
+        <button class="btn btn-sm" onclick="useNoteInPodcast(${note.id});closeModal()">Use in Podcast ↗</button>
+        <button class="btn btn-sm" onclick="navigator.clipboard.writeText(NOTES.find(n=>n.id===${note.id}).content)">Copy Text</button>
+      </div>
+    </div>`;
+  bg.addEventListener('click',e=>{if(e.target===bg)closeModal();});
+  document.body.appendChild(bg);
+  activeModal=bg;
+}
+
+function closeModal(){if(activeModal){activeModal.remove();activeModal=null;}}
+
+function deleteNote(id){
+  if(!confirm('Delete this note from your library?'))return;
+  NOTES=NOTES.filter(n=>n.id!==id);
+  renderNotesGrid();
+  updateLibraryBanners();
+}
+
+function useNoteInTools(id){
+  const note=NOTES.find(n=>n.id===id);
+  if(!note)return;
+  // Set in flashcards
+  document.getElementById('fc-notes').value=note.content;
+  document.getElementById('fc-topic').value=note.title;
+  // Navigate to flashcards
+  showPage('flashcards',document.querySelector('[onclick*="flashcards"]'));
+  setTimeout(()=>{
+    document.getElementById('fc-notes').scrollIntoView({behavior:'smooth'});
+  },200);
+}
+
+function useNoteInStudyGuide(id){
+  const note=NOTES.find(n=>n.id===id);
+  if(!note)return;
+  document.getElementById('sg-notes').value=note.content;
+  showPage('studyguide',document.querySelector('[onclick*="studyguide"]'));
+}
+
+function useNoteInPodcast(id){
+  const note=NOTES.find(n=>n.id===id);
+  if(!note)return;
+  document.getElementById('pod-notes').value=note.content;
+  document.getElementById('pod-title').value=note.title;
+  showPage('podcast',document.querySelector('[onclick*="podcast"]'));
+}
+
+function updateLibraryBanners(){
+  const hasNotes=NOTES.length>0;
+  ['fc','sg','pod'].forEach(prefix=>{
+    const el=document.getElementById(`${prefix}-library-banner`);
+    if(el)el.style.display=hasNotes?'flex':'none';
+  });
+}
+
+// Library picker modal — lets you choose which note to pull into a tool
+function openLibraryPicker(toolPrefix){
+  if(!NOTES.length)return;
+  const bg=document.createElement('div');
+  bg.className='note-modal-bg';
+  bg.id='note-modal-bg';
+  const items=NOTES.map(note=>{
+    const cs=getCourseStyle(note.course);
+    return`<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="pickNote(${note.id},'${toolPrefix}')">
+      <span class="note-course-tag" style="background:${cs.split(';')[0]};${cs.split(';')[1]};min-width:80px;text-align:center">${note.course}</span>
+      <div style="flex:1">
+        <div style="font-weight:500;font-size:13.5px;margin-bottom:2px">${note.title}</div>
+        <div style="font-size:12px;color:var(--text3)">${note.date} · ${note.wordCount.toLocaleString()} words</div>
+      </div>
+      <button class="btn btn-sm" style="background:var(--green-light);color:var(--green);border-color:#A0C8A0;font-size:11px">Use this ↗</button>
+    </div>`;
+  }).join('');
+  bg.innerHTML=`
+    <div class="note-modal" style="max-height:70vh">
+      <div class="note-modal-header">
+        <div style="flex:1;font-weight:500;font-size:15px">Choose from Your Library</div>
+        <button class="btn btn-sm" onclick="closeModal()">✕ Close</button>
+      </div>
+      <div class="note-modal-body" style="padding:0 22px">${items}</div>
+    </div>`;
+  bg.addEventListener('click',e=>{if(e.target===bg)closeModal();});
+  document.body.appendChild(bg);
+  activeModal=bg;
+}
+
+function pickNote(id,toolPrefix){
+  closeModal();
+  if(toolPrefix==='fc')useNoteInTools(id);
+  else if(toolPrefix==='sg')useNoteInStudyGuide(id);
+  else if(toolPrefix==='pod')useNoteInPodcast(id);
+}
+
+// ===== API KEY MANAGEMENT =====
+let ANTHROPIC_KEY = '';
+
+function loadKey(){
+  const saved = localStorage.getItem('nsu_pa_hub_apikey');
+  if(saved){ANTHROPIC_KEY=saved;updateKeyStatus(true);}
+  else{updateKeyStatus(false);}
+}
+
+function updateKeyStatus(connected){
+  const dot=document.getElementById('key-dot');
+  const lbl=document.getElementById('key-status-lbl');
+  if(!dot||!lbl)return;
+  if(connected){
+    dot.classList.add('connected');
+    lbl.textContent='AI: connected ✓';
+    lbl.style.color='var(--green)';
+  } else {
+    dot.classList.remove('connected');
+    lbl.textContent='AI: tap to connect';
+    lbl.style.color='var(--text3)';
+  }
+  // Show/hide no-key banners on AI pages
+  document.querySelectorAll('.no-key-banner').forEach(el=>{
+    el.style.display=connected?'none':'flex';
+  });
+}
+
+function openKeyModal(){
+  const existing=document.getElementById('key-modal-bg');
+  if(existing)existing.remove();
+  const bg=document.createElement('div');
+  bg.className='key-modal-bg';
+  bg.id='key-modal-bg';
+  bg.innerHTML=`
+    <div class="key-modal">
+      <h2>Connect AI Features</h2>
+      <p>To use Flashcards, Study Guides, and Podcast generation outside of Claude.ai, you need a free Anthropic API key. Your key is saved only in your browser — never sent anywhere except directly to Anthropic.</p>
+      <div class="key-steps">
+        <ol>
+          <li>Go to <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></li>
+          <li>Sign up for a free account</li>
+          <li>Go to <strong>API Keys</strong> → <strong>Create Key</strong></li>
+          <li>Copy the key (starts with <code style="font-family:var(--mono);font-size:11px">sk-ant-</code>) and paste below</li>
+        </ol>
+      </div>
+      <div class="key-input-wrap">
+        <input type="password" id="key-input" placeholder="sk-ant-api03-..." value="${ANTHROPIC_KEY}" autocomplete="off">
+        <button class="btn btn-primary" onclick="saveKey()">Save & Connect</button>
+      </div>
+      <div class="key-note">🔒 Stored locally in your browser only · Never shared · You can remove it anytime</div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn btn-sm" onclick="closeKeyModal()">Close</button>
+        ${ANTHROPIC_KEY?`<button class="btn btn-sm" style="color:var(--red);border-color:#D0A0A0" onclick="removeKey()">Remove Key</button>`:''}
+      </div>
+    </div>`;
+  bg.addEventListener('click',e=>{if(e.target===bg)closeKeyModal();});
+  document.body.appendChild(bg);
+  setTimeout(()=>document.getElementById('key-input')?.focus(),50);
+}
+
+function saveKey(){
+  const val=document.getElementById('key-input')?.value?.trim();
+  if(!val||!val.startsWith('sk-')){
+    alert('Please enter a valid Anthropic API key starting with sk-ant-');
+    return;
+  }
+  ANTHROPIC_KEY=val;
+  localStorage.setItem('nsu_pa_hub_apikey',val);
+  updateKeyStatus(true);
+  closeKeyModal();
+}
+
+function removeKey(){
+  ANTHROPIC_KEY='';
+  localStorage.removeItem('nsu_pa_hub_apikey');
+  updateKeyStatus(false);
+  closeKeyModal();
+}
+
+function closeKeyModal(){
+  document.getElementById('key-modal-bg')?.remove();
+}
+
+// Wrapper for all AI fetch calls — checks for key, prompts if missing
+async function aiRequest(messages, maxTokens=1000){
+  // Try without key first (works inside Claude.ai)
+  const headers = {'Content-Type':'application/json'};
+  if(ANTHROPIC_KEY) headers['x-api-key'] = ANTHROPIC_KEY;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers,
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:maxTokens,
+        messages
+      })
+    });
+    if(res.status===401){
+      // Key missing or invalid — prompt user
+      openKeyModal();
+      throw new Error('API key required. Please add your Anthropic API key.');
+    }
+    if(!res.ok) throw new Error(`API error: ${res.status}`);
+    return await res.json();
+  } catch(e) {
+    if(e.message.includes('API key required')) throw e;
+    // If no key and failed, prompt
+    if(!ANTHROPIC_KEY){
+      openKeyModal();
+      throw new Error('Please add your Anthropic API key to use AI features.');
+    }
+    throw e;
+  }
+}
+
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded',()=>{
+  loadKey();
+  renderEvents(document.getElementById('dash-events'),EVENTS,8);
+  renderFullSched();
+  buildJuneCal();
+  renderNotesGrid();
+  updateLibraryBanners();
+});
+</script>
+</body>
+</html>
